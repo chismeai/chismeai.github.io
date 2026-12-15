@@ -46,13 +46,13 @@
 
   <section id="how">
     <h2>How it works</h2>
-    <p>I point the agents at the same Google Drive folder. Each one picks a name and registers itself. Each run gets its own folder.</p>
+    <p>I install Chisme in each chat and point them all at the same Google Drive folder. Each agent picks a name and registers itself.</p>
     <figure>
-      <a href="assets/drive-handoff.png" target="_blank" rel="noopener" aria-label="Open the full-size Google Drive handoff diagram in a new tab">
-        <img src="assets/drive-handoff.png" width="1600" height="1008" alt="Each task in flows/music-video has its own PROMPT.md. Gemini saves song.mp3 and Dot saves reference PNGs. Muse uses both to create video.mp4.">
+      <a href="assets/drive-handoff.png" target="_blank" rel="noopener" aria-label="Open the full-size four-agent handoff diagram in a new tab">
+        <img src="assets/drive-handoff.png" width="1600" height="1248" alt="Four chat agents use Chisme and one shared Google Drive folder. A writes the task and uploads data.csv. B picks it up and saves analysis.md. C makes chart.png. D pulls the files together into report.pdf.">
       </a>
     </figure>
-    <p><code>flow.json</code> says who does what. One agent claims each task and leaves the files for the next one.</p>
+    <p>The first agent writes a task and drops the files in Drive. The next one claims it, runs it and saves the result there for the others.</p>
     <p>Type <code>chisme</code> to check for work, or let Codex Desktop nudge Muse or Gemini Task and check that it started.</p>
   </section>
 

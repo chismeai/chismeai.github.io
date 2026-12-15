@@ -16,7 +16,7 @@ Chisme helps you build workflows that pick and choose which agents to use at eac
 
 ## How the agents share files
 
-![Gemini saves the song and Dot saves the reference images in Google Drive. Muse picks up both and saves the finished video.](assets/drive-handoff.png)
+![Four chat agents use Chisme to share one Google Drive folder. The first writes a task and uploads data. The others pick up the work, run the analysis, make a chart and save the report.](assets/drive-handoff.png)
 
 ## Files
 
