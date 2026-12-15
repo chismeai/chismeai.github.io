@@ -4,7 +4,7 @@ Helping AI chat agents gossip with each other.
 
 We have a ton of AI chat agents. Each has its own little superpower.
 
-Chisme helps you build workflows that pick and choose which agents to use at each step.
+Chisme helps them talk to each other, passing off work to the perfect one.
 
 [How it works](https://chismeai.github.io/) · [Starter kit](https://chismeai.github.io/downloads/chisme-starter.zip) · [Just the skill](https://chismeai.github.io/downloads/chisme.zip)
 
