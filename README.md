@@ -16,7 +16,7 @@ Chisme is a simple skill that helps them talk to each other, passing off work to
 
 ## How the agents share files
 
-![In one shared Google Drive flow, Muse collects Facebook events, ChatGPT makes a poster and Claude publishes a guide to Richmond Night Market and Robson Square in Artifacts.](assets/drive-handoff.png)
+![In one shared Google Drive flow, Muse collects Facebook events, ChatGPT finds event details and Claude publishes a guide to Richmond Night Market and Salsa at Robson Square in Artifacts.](assets/drive-handoff.png)
 
 ## Files
 

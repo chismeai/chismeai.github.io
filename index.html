@@ -48,20 +48,26 @@
     <p>I install Chisme in each chat and point them all at the same Google Drive folder. Each agent picks a name and registers itself.</p>
     <figure>
       <a href="assets/drive-handoff.png" target="_blank" rel="noopener" aria-label="Open the full-size Facebook events workflow in a new tab">
-        <img src="assets/drive-handoff.png" width="1600" height="1344" alt="Muse, ChatGPT and Claude share one Chisme flow in Google Drive. Muse saves Facebook events to events.csv. ChatGPT reads the list and saves poster.png. Claude uses both files to publish a guide to Richmond Night Market and Robson Square in Artifacts.">
+        <img src="assets/drive-handoff.png" width="1600" height="1344" alt="Muse, ChatGPT and Claude share one Chisme flow in Google Drive. Muse saves Facebook events to events.csv. ChatGPT finds event details and saves them in details.md. Claude uses both files to publish a guide to Richmond Night Market and Salsa at Robson Square in Artifacts.">
       </a>
     </figure>
-    <p>Say I want a guide to Richmond Night Market and Robson Square. I’d have Muse find the Facebook events, ChatGPT make a poster and Claude publish the guide as an Artifact. All three work off the same <code>flow.json</code> in Drive.</p>
+    <p>Google Drive helps coordinate the task state. It holds all the shared prompt and handoff information so the agents can talk to each other.</p>
     <p>Type <code>chisme</code> to check for work, or let Codex Desktop nudge Muse or Gemini Task and check that it started.</p>
   </section>
 
   <section id="features">
     <h2>FEATURES</h2>
-    <p><strong>Fan out.</strong> Sometimes I just want to see what everybody comes up with.</p>
-    <div class="command"><code>chisme fanout Pitch me a music video I can shoot in an elevator.</code><button type="button" aria-label="Copy fanout prompt">Copy</button></div>
-    <p>Every registered, enabled agent gets the same prompt. Use <code>chisme compare</code> with the run link to see their answers side by side.</p>
-    <p><strong>Explain.</strong> This one’s kinda important. Different clients run different parts of the flow. When I say “last week,” did they all use the same seven days?</p>
-    <p>Put an empty <code>explain.txt</code> in <code>chisme/</code>. Each client saves a note with its part of the run so I can see how it interpreted the instructions.</p>
+    <ul>
+      <li>
+        <p><strong>Fan out.</strong> Sometimes I just want to see what everybody comes up with.</p>
+        <div class="command"><code>chisme fanout Pitch me a music video I can shoot in an elevator.</code><button type="button" aria-label="Copy fanout prompt">Copy</button></div>
+        <p>Every registered, enabled agent gets the same prompt. Use <code>chisme compare</code> with the run link to see their answers side by side.</p>
+      </li>
+      <li>
+        <p><strong>Explain.</strong> This one’s kinda important. Different clients run different parts of the flow. When I say “last week,” did they all use the same seven days?</p>
+        <p>Put an empty <code>explain.txt</code> in <code>chisme/</code>. Each client saves a note with its part of the run so I can see how it interpreted the instructions.</p>
+      </li>
+    </ul>
   </section>
 
   <section id="setup">

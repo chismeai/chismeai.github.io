@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1600" height="1344" viewBox="0 0 1000 840" role="img" aria-labelledby="title desc">
   <title id="title">Three agents, one Chisme flow in Google Drive</title>
-  <desc id="desc">Muse, ChatGPT and Claude share flows/this-week/ and its flow.json. Muse finds public Facebook events and writes events.csv. ChatGPT reads the list and saves poster.png. Claude uses both assets to publish a guide to Richmond Night Market and Robson Square in Artifacts.</desc>
+  <desc id="desc">Muse, ChatGPT and Claude share flows/this-week/ and its flow.json. Muse finds public Facebook events and writes events.csv. ChatGPT finds event details and saves them in details.md. Claude uses both files to publish a guide to Richmond Night Market and Salsa at Robson Square in Artifacts.</desc>
   <defs>
     <style>
       text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#25222b}
@@ -54,7 +54,7 @@
       <stop stop-color="#408ad6"/><stop offset=".66" stop-color="#7ee4ef"/><stop offset="1" stop-color="#fffdda"/>
     </linearGradient>
     <clipPath id="tile"><rect width="150" height="106" rx="9"/></clipPath>
-    <!-- Two pieces of the same example poster, reused in the published guide. -->
+    <!-- Event thumbnails shared by the detail file and the published guide. -->
     <g id="richmond" clip-path="url(#tile)">
       <rect width="150" height="106" fill="url(#purpleSky)"/>
       <circle cx="113" cy="31" r="13" fill="#ffeca4"/>
@@ -162,8 +162,8 @@
 
   <g transform="translate(563 364)">
     <rect width="383" height="187" rx="13" fill="#fffefa" stroke="#25222b" stroke-width="2.6"/>
-    <text x="22" y="40" class="label">Event poster</text>
-    <text x="222" y="40" class="file">poster.png</text>
+    <text x="22" y="40" class="label">Event details</text>
+    <text x="222" y="40" class="file">details.md</text>
     <g transform="translate(20 59) scale(1.1)">
       <use xlink:href="#richmond"/><rect width="150" height="106" rx="9" stroke="#25222b" stroke-width="2.4" fill="none"/>
     </g>
@@ -184,7 +184,7 @@
     <text x="119" y="103" class="label">Richmond Night Market</text>
     <path d="M20 134H407" stroke="#dedbd6" stroke-width="2"/>
     <use xlink:href="#robson" transform="translate(20 146) scale(.55)"/>
-    <text x="119" y="183" class="label">Robson Square</text>
+    <text x="119" y="183" class="label">Salsa at Robson Square</text>
   </g>
   <g transform="translate(321 0)">
     <g class="action">
@@ -192,7 +192,7 @@
       <text x="102" y="220">Finds Facebook</text>
       <text x="102" y="247">events</text>
       <text x="92" y="374">Reads the list</text>
-      <text x="102" y="461">Makes a poster</text>
+      <text x="102" y="461">Finds event details</text>
       <text x="92" y="604">Uses both files</text>
       <text x="102" y="716">Publishes guide</text>
     </g>
