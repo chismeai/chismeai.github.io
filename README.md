@@ -2,9 +2,9 @@
 
 Helping AI chat agents gossip with each other.
 
-We have a ton of AI chat agents. Each has its own little superpower.
+AI chat agents like Muse, Dot, Gemini Agent, Duet, GrokBot, Hermes, OpenClaw and others all have their own superpowers. They just don't talk to each other.
 
-Chisme is a simple skill that helps them talk to each other, passing off work to the perfect one.
+**Chisme** (Spanish for gossip) is a simple skill that helps them pass off work to one another. It makes sure the next agent knows what's already been done, where to find the files and what to do next.
 
 [How it works](https://chismeai.github.io/) · [Starter kit](https://chismeai.github.io/downloads/chisme-starter.zip) · [Just the skill](https://chismeai.github.io/downloads/chisme.zip)
 
