@@ -1,65 +1,133 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="1600" height="1248" viewBox="0 0 1000 780" role="img" aria-labelledby="title desc">
-  <title id="title">Four chat agents sharing one Google Drive folder</title>
-  <desc id="desc">Chisme in agent A saves a task and the source data. Agent B picks up the task and runs the analysis. Agent C uses the results to make a chart. Agent D reads the files and writes a report. Each handoff goes through Google Drive.</desc>
+     width="1600" height="1344" viewBox="0 0 1000 840" role="img" aria-labelledby="title desc">
+  <title id="title">Three agents, one Chisme flow in Google Drive</title>
+  <desc id="desc">Muse, ChatGPT and Claude share flows/this-week/ and its flow.json. Muse finds public Facebook events and writes events.csv. ChatGPT reads the list and saves poster.png. Claude uses both assets to publish a guide to Richmond Night Market and Robson Square in Artifacts.</desc>
   <defs>
     <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #242128 }
-      .agent { font-size: 31px; font-weight: 700; letter-spacing: -.9px }
-      .skill { font-size: 22px; font-weight: 570; letter-spacing: -.35px }
-      .action { font-size: 22px; font-weight: 560; text-anchor: middle; letter-spacing: -.35px }
-      .file { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 22px; letter-spacing: -.7px }
-      .asset { font-size: 25px; font-weight: 700; letter-spacing: -.4px }
-      .line { stroke: #25222a; stroke-linejoin: round; stroke-linecap: round; stroke-width: 3; fill: none }
+      text{font-family:"Helvetica Neue",Arial,sans-serif;fill:#25222b}
+      .heading{font-size:36px;font-weight:800;letter-spacing:-1.25px}
+      .agent{font-size:35px;font-weight:750;letter-spacing:-1px}
+      .mark{font-size:25px;font-weight:670;letter-spacing:-.6px}
+      .action{font-size:22.5px;letter-spacing:-.4px;font-weight:560;text-anchor:middle}
+      .file{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:22px;letter-spacing:-.8px}
+      .label{font-size:24px;font-weight:700;letter-spacing:-.55px}
+      .line{stroke:#25222b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
     </style>
-    <g id="skill">
-      <rect width="213" height="52" rx="11" fill="#fffefa" stroke="#25222a" stroke-width="2.4"/>
-      <g transform="translate(16 8) scale(.72)">
+    <!-- The same local Chisme installation mark appears inside each chat. -->
+    <g id="chat">
+      <path d="M20 0H255Q275 0 275 20V119Q275 139 255 139H68L38 157 42 139H20Q0 139 0 119V20Q0 0 20 0Z" stroke="#25222b" stroke-width="3.6"/>
+      <rect x="34" y="70" width="207" height="51" rx="25.5" fill="#fffefa" stroke="#25222b" stroke-width="2.5"/>
+      <g transform="translate(61 78) scale(.74)">
         <path fill="#1a1917" d="M6 31C-4 10 19-6 39 5c19 10 10 38-12 38L6 49l4-11Z"/>
         <path fill="#ffdb48" stroke="#1a1917" stroke-width="3" stroke-linejoin="round" d="M10 34C-5 17 13-3 33 3c21 6 16 35-10 36L6 45Z"/>
         <g fill="#1a1917" transform="rotate(-8 24 19)"><ellipse cx="18" cy="19" rx="3.2" ry="7"/><ellipse cx="29" cy="19" rx="3.2" ry="7"/></g>
       </g>
-      <text x="63" y="34" class="skill">Chisme skill</text>
+      <text class="mark" x="109" y="104">Chisme</text>
     </g>
-    <g id="chat">
-      <path d="M19 0H245Q265 0 265 20V109Q265 129 245 129H68L39 145 42 129H19Q0 129 0 109V20Q0 0 19 0Z" stroke="#25222a" stroke-width="3"/>
-      <use xlink:href="#skill" x="26" y="59"/>
+    <g id="write" class="line" style="stroke-width:4.5">
+      <path d="M0 0H204M191-12 204 0 191 12"/>
     </g>
-    <g id="write" class="line" style="stroke-width:4">
-      <path d="M0 0H256M243-12 256 0 243 12"/>
+    <g id="read" class="line" style="stroke-width:4.5">
+      <path d="M204 0H0M13-12 0 0 13 12"/>
     </g>
-    <g id="read" class="line" style="stroke-width:4">
-      <path d="M256 0H241Q230 0 230 11V56Q230 67 219 67H0M13 55 0 67 13 79"/>
+    <g id="handoff" class="line" style="stroke-width:4.5">
+      <path d="M204 0H193Q183 0 183 10V61Q183 71 173 71H0M13 59 0 71 13 83"/>
     </g>
-    <g id="document" stroke="#25222a" stroke-width="2.6" stroke-linejoin="round">
-      <path d="M0 0H32L48 16V61H0Z" fill="#fff"/>
-      <path d="M32 0V16H48" fill="#f2eff7"/>
+    <g id="claude" stroke="#d65e33" fill="none" stroke-width="6.6" stroke-linecap="round">
+      <path d="M-22-4 21 5M-17-14 16 15M-7-21 7 21M6-21-6 22M17-14-17 15M22-5-21 6"/>
     </g>
-    <g id="asset-card">
-      <rect width="342" height="125" rx="14" fill="#fffefa" stroke="#28242d" stroke-width="2.6"/>
+    <g id="loop" fill="none" stroke="#222126" stroke-width="3.75" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-8 4.62V-13.86L0-18.48C8.5-23.4 19.8-17.1 19.8-7.3Q19.8-2 16 1.35"/>
+    </g>
+    <g id="spark">
+      <path d="M0-6Q.8-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z" fill="#fffbd8"/>
+    </g>
+    <g id="bulb">
+      <path d="M0 0V5" stroke="#191634" stroke-width="2.5"/>
+      <ellipse cy="10" rx="7" ry="8" fill="#ff6545" stroke="#361a46" stroke-width="1.5"/>
+      <path d="M-3 6Q-5 11-2 14M0 17V21" stroke="#ffda72" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+    <linearGradient id="purpleSky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#252053"/><stop offset=".62" stop-color="#8244ac"/><stop offset="1" stop-color="#ff784f"/>
+    </linearGradient>
+    <linearGradient id="blueSky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#408ad6"/><stop offset=".66" stop-color="#7ee4ef"/><stop offset="1" stop-color="#fffdda"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="150" height="106" rx="9"/></clipPath>
+    <!-- Two pieces of the same example poster, reused in the published guide. -->
+    <g id="richmond" clip-path="url(#tile)">
+      <rect width="150" height="106" fill="url(#purpleSky)"/>
+      <circle cx="113" cy="31" r="13" fill="#ffeca4"/>
+      <circle cx="119" cy="27" r="11" fill="#422979"/>
+      <use xlink:href="#spark" x="77" y="15"/>
+      <use xlink:href="#spark" x="28" y="38"/>
+      <use xlink:href="#spark" x="58" y="50"/>
+      <use xlink:href="#spark" x="141" y="46"/>
+      <path d="M0 77V57H11V47H21V60H33V51H45V67H54V58H66V71H92V53H102V44H110V65H118V59H128V51H139V55H150V106H0" fill="#37204d"/>
+      <path d="M2 0Q61 38 149 2" fill="none" stroke="#191634" stroke-width="2"/>
+      <use xlink:href="#bulb" x="13" y="6"/>
+      <use xlink:href="#bulb" x="37" y="14"/>
+      <use xlink:href="#bulb" x="64" y="19"/>
+      <use xlink:href="#bulb" x="91" y="18"/>
+      <use xlink:href="#bulb" x="132" y="8"/>
+      <path d="M0 106V80H150V106" fill="#1b1536"/>
+      <path d="M7 71H59V99H7ZM93 71H146V99H93Z" fill="#ffd96f" stroke="#2e193e" stroke-width="3"/>
+      <path d="M-1 69 27 50 66 69V76H-1ZM86 69 122 48 153 69V76H86Z" fill="#f04162" stroke="#2e193e" stroke-width="3"/>
+      <path d="M17 68 28 52 38 68ZM109 68 122 51 132 68Z" fill="#ff9e68"/>
+      <path d="M6 92H60V99H6ZM92 92H147V99H92Z" fill="#fe752e"/>
+      <path d="M17 106V94Q24 86 32 94V106M50 106V90Q56 84 63 90V106M75 106V98Q81 92 89 98V106M113 106V88Q121 83 128 89V106" fill="#1b1536"/>
+      <g fill="#1b1536"><circle cx="24" cy="87" r="5"/><circle cx="56" cy="84" r="5"/><circle cx="82" cy="92" r="4"/><circle cx="120" cy="82" r="6"/></g>
+    </g>
+    <g id="robson" clip-path="url(#tile)">
+      <rect width="150" height="106" fill="url(#blueSky)"/>
+      <circle cx="106" cy="25" r="15" fill="#ffed91"/>
+      <path d="M0 11H32M11 17H47M76 30H96" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M0 56 24 28 40 44 65 20 97 50 119 31 150 56V91H0Z" fill="#3e7792"/>
+      <path d="m49 36 16-16 14 13-10-3-3 5-6-5ZM10 45 24 28 36 40 24 37Z" fill="#effbfe"/>
+      <path d="M0 33H15V47H22V18H38V60H49V40H61V66H99V42H113V54H120V15H143V42H150V100H0Z" fill="#214769"/>
+      <path d="M29 24V55M126 21V51M134 21V45M7 38V50M55 45V55M105 47V56" stroke="#7dbee3" stroke-width="3.8" stroke-dasharray="4 4"/>
+      <g fill="#097265"><circle cx="10" cy="69" r="18"/><circle cx="27" cy="64" r="11"/><circle cx="142" cy="67" r="20"/></g>
+      <path d="M0 81H150V106H0Z" fill="#e5b292"/>
+      <path d="M21 79Q32 40 76 40Q119 40 130 79Z" stroke="#193957" stroke-width="3.2" fill="#a7ddea"/>
+      <path d="M26 76Q44 57 126 76M41 53Q74 64 110 53M76 41V77M76 41Q51 47 47 78M76 41Q101 47 105 78" stroke="#fcfffa" stroke-width="3.8" fill="none"/>
+      <path d="M15 77H136V84H15Z" fill="#f9fcff" stroke="#23394e" stroke-width="2.3"/>
+      <path d="M0 87H150M0 96H150M28 106 57 86M121 106 94 86" stroke="#fff7de" stroke-width="2.5"/>
+      <path d="M8 97V81M142 97V81" stroke="#173a3c" stroke-width="3"/>
+      <path d="M-3 87 8 51 19 87ZM128 87 142 44 155 87Z" fill="#0b665e"/>
     </g>
   </defs>
-  <rect width="1000" height="780" fill="#fdf9f4"/>
-  <!-- Every agent has the same skill. -->
-  <g transform="translate(36 104)">
-    <use xlink:href="#chat" fill="#e4dcff"/>
-    <text class="agent" x="132" y="41" text-anchor="middle">Chat agent A</text>
+
+  <rect width="1000" height="840" fill="#fdf9f4"/>
+  <text x="33" y="76" class="heading">What’s on this week?</text>
+  <path d="M413 40l10-14m5 30 18-6m-17 23 11 7" stroke="#e89b27" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Three installed clients. All reads and writes go through the same run. -->
+  <g transform="translate(31 130)">
+    <use xlink:href="#chat" fill="#d4e7ff"/>
+    <path d="M53 51C44 51 47 18 57 18C70 18 79 51 88 51C100 51 94 18 85 18C73 18 65 51 53 51Z" transform="translate(4 2) scale(.98)" fill="none" stroke="#1169ef" stroke-width="6.3" stroke-linecap="round"/>
+    <text x="114" y="47" class="agent">Muse</text>
   </g>
-  <g transform="translate(36 271)">
-    <use xlink:href="#chat" fill="#c9f5e5"/>
-    <text class="agent" x="132" y="41" text-anchor="middle">Chat agent B</text>
+  <g transform="translate(31 361)">
+    <use xlink:href="#chat" fill="#cef3e6"/>
+    <g transform="translate(51 36) scale(.89)">
+      <use xlink:href="#loop"/>
+      <use xlink:href="#loop" transform="rotate(60)"/>
+      <use xlink:href="#loop" transform="rotate(120)"/>
+      <use xlink:href="#loop" transform="rotate(180)"/>
+      <use xlink:href="#loop" transform="rotate(240)"/>
+      <use xlink:href="#loop" transform="rotate(300)"/>
+    </g>
+    <text x="88" y="48" class="agent">ChatGPT</text>
   </g>
-  <g transform="translate(36 438)">
-    <use xlink:href="#chat" fill="#d1e7ff"/>
-    <text class="agent" x="132" y="41" text-anchor="middle">Chat agent C</text>
+  <g transform="translate(31 622)">
+    <use xlink:href="#chat" fill="#ffdcca"/>
+    <use xlink:href="#claude" transform="translate(63 36) scale(.95)"/>
+    <text x="101" y="47" class="agent">Claude</text>
   </g>
-  <g transform="translate(36 605)">
-    <use xlink:href="#chat" fill="#ffdac8"/>
-    <text class="agent" x="132" y="41" text-anchor="middle">Chat agent D</text>
-  </g>
-  <!-- A single shared folder holds every task and asset. -->
-  <path d="M581 50Q581 25 606 25H859Q875 25 885 36L907 58H942Q967 58 967 83V723Q967 748 942 748H606Q581 748 581 723Z" fill="#ffe996" stroke="#25222a" stroke-width="3"/>
-  <g transform="translate(606 43) scale(.75)">
+
+  <!-- One shared Drive folder for the entire workflow. -->
+  <path d="M541 49Q541 25 566 25H816Q831 25 841 35L864 56H942Q968 56 968 81V547Q968 573 942 573H566Q541 573 541 548Z" fill="#ffe994" stroke="#25222b" stroke-width="3.5"/>
+  <g transform="translate(568 43) scale(.78)">
     <path d="M19 0H40L59 33H38Z" fill="#f9ab00"/>
     <path d="M0 33 19 0 29.5 18 10.5 51Z" fill="#0f9d58"/>
     <path d="M10.5 51 21 33H59L48.5 51Z" fill="#4285f4"/>
@@ -67,70 +135,72 @@
     <path d="M0 33H21L10.5 51Z" fill="#1967d2"/>
     <path d="M38 33H59L48.5 51Z" fill="#188038"/>
   </g>
-  <text x="663" y="77" class="agent">Google Drive</text>
-  <text x="36" y="75" class="agent">Four agents, one shared folder</text>
-  <g transform="translate(603 109)">
-    <use xlink:href="#asset-card"/>
-    <g transform="translate(21 26)">
-      <use xlink:href="#document" transform="rotate(-10 24 30)"/>
-      <path d="M6 21 28 17M8 30 33 26" class="line"/>
-      <rect x="12" y="32" width="49" height="41" rx="4" fill="#c9f5e5" stroke="#25222a" stroke-width="2.5"/>
-      <path d="M12 44H61M12 58H61M30 44V73M46 44V73" class="line" style="stroke-width:2.2"/>
-    </g>
-    <text x="105" y="37" class="asset">Task + assets</text>
-    <text x="105" y="71" class="file">PROMPT.md</text>
-    <text x="105" y="101" class="file">data.csv</text>
+  <text x="629" y="78" style="font-size:31px;font-weight:740;letter-spacing:-1px">Google Drive</text>
+  <text x="570" y="118" class="file">flows/this-week/</text>
+
+  <g transform="translate(563 140)">
+    <rect width="383" height="77" rx="13" fill="#fffefa" stroke="#25222b" stroke-width="2.6"/>
+    <path d="M23 14H52L64 26V63H23Z" stroke="#25222b" stroke-width="2.6" stroke-linejoin="round" fill="#e1d8ff"/>
+    <path d="M51 15V27H63M32 36H54M32 46H48" class="line"/>
+    <text x="85" y="47" class="label">One flow</text>
+    <text x="233" y="47" class="file">flow.json</text>
   </g>
-  <g transform="translate(603 276)">
-    <use xlink:href="#asset-card"/>
-    <g transform="translate(27 31)">
-      <use xlink:href="#document"/>
-      <path d="M10 12H22M10 26H36M10 36H36M10 46H28" class="line"/>
-      <circle cx="45" cy="50" r="13" fill="#c9f5e5" stroke="#25222a" stroke-width="2.6"/>
-      <path d="m39 50 4 4 8-9" class="line"/>
+
+  <g transform="translate(563 232)">
+    <rect width="383" height="117" rx="13" fill="#fffefa" stroke="#25222b" stroke-width="2.6"/>
+    <g transform="translate(23 27) rotate(-6 32 31)">
+      <rect width="66" height="65" rx="9" fill="#fff" stroke="#25222b" stroke-width="3.2"/>
+      <path d="M1 19V9Q1 1 9 1H57Q65 1 65 9V19Z" fill="#a7c8ff"/>
+      <path d="M1 19H65M16-4V9M48-4V9" class="line"/>
+      <path d="m14 40 10 10 19-20" class="line" style="stroke-width:5"/>
     </g>
-    <text x="105" y="55" class="asset">Findings</text>
-    <text x="105" y="90" class="file">analysis.md</text>
+    <circle cx="81" cy="80" r="20" fill="#1467f5" stroke="#fffefa" stroke-width="3"/>
+    <path d="M78 96V83H73V77H78V74Q78 65 90 67V72Q84 71 84 75V77H90L89 83H84V96Z" fill="#fff"/>
+    <text x="120" y="49" class="label">Facebook events</text>
+    <text x="120" y="84" class="file">events.csv</text>
   </g>
-  <g transform="translate(603 443)">
-    <use xlink:href="#asset-card"/>
-    <g transform="translate(18 33)">
-      <rect width="66" height="58" rx="6" fill="#fff" stroke="#25222a" stroke-width="2.6"/>
-      <path d="M10 48V33H20V48Z" fill="#bca9ff" stroke="#25222a" stroke-width="2.2"/>
-      <path d="M28 48V22H38V48Z" fill="#7de2c3" stroke="#25222a" stroke-width="2.2"/>
-      <path d="M46 48V10H56V48Z" fill="#ffab86" stroke="#25222a" stroke-width="2.2"/>
+
+  <g transform="translate(563 364)">
+    <rect width="383" height="187" rx="13" fill="#fffefa" stroke="#25222b" stroke-width="2.6"/>
+    <text x="22" y="40" class="label">Event poster</text>
+    <text x="222" y="40" class="file">poster.png</text>
+    <g transform="translate(20 59) scale(1.1)">
+      <use xlink:href="#richmond"/><rect width="150" height="106" rx="9" stroke="#25222b" stroke-width="2.4" fill="none"/>
     </g>
-    <text x="105" y="55" class="asset">Chart</text>
-    <text x="105" y="90" class="file">chart.png</text>
-  </g>
-  <g transform="translate(603 610)">
-    <use xlink:href="#asset-card"/>
-    <g transform="translate(28 29)">
-      <use xlink:href="#document"/>
-      <path d="M10 12H22M10 23H36" class="line"/>
-      <rect x="-5" y="32" width="58" height="26" rx="4" stroke="#25222a" stroke-width="2.5" fill="#ffb9a3"/>
-      <text x="24" y="52" style="font-size:18px;font-weight:700" text-anchor="middle">PDF</text>
+    <g transform="translate(198 59) scale(1.1)">
+      <use xlink:href="#robson"/><rect width="150" height="106" rx="9" stroke="#25222b" stroke-width="2.4" fill="none"/>
     </g>
-    <text x="105" y="55" class="asset">Final report</text>
-    <text x="105" y="90" class="file">report.pdf</text>
   </g>
-  <!-- Each agent reads from Drive and writes its output back. -->
-  <g transform="translate(314 0)">
+
+  <!-- The guide is the published output, outside of the private flow. -->
+  <g transform="translate(541 595)">
+    <rect width="427" height="218" rx="18" fill="#fffefa" stroke="#25222b" stroke-width="3.5"/>
+    <path d="M2 51V18Q2 2 18 2H409Q425 2 425 18V51Z" fill="#ffded0"/>
+    <path d="M2 51H425" class="line"/>
+    <use xlink:href="#claude" transform="translate(33 26) scale(.64)"/>
+    <text class="label" x="62" y="35">Claude Artifacts</text>
+    <path d="M378 36 400 15M381 15H400V34" class="line"/>
+    <use xlink:href="#richmond" transform="translate(20 65) scale(.55)"/>
+    <text x="119" y="103" class="label">Richmond Night Market</text>
+    <path d="M20 134H407" stroke="#dedbd6" stroke-width="2"/>
+    <use xlink:href="#robson" transform="translate(20 146) scale(.55)"/>
+    <text x="119" y="183" class="label">Robson Square</text>
+  </g>
+  <g transform="translate(321 0)">
     <g class="action">
-      <text x="128" y="164">Writes task + assets</text>
-      <text x="115" y="270">Picks up task</text>
-      <text x="128" y="340">Runs analysis</text>
-      <text x="115" y="437">Reads findings</text>
-      <text x="128" y="507">Makes chart</text>
-      <text x="115" y="604">Reads files</text>
-      <text x="128" y="685">Writes report</text>
+      <text x="102" y="143">Picks up task</text>
+      <text x="102" y="220">Finds Facebook</text>
+      <text x="102" y="247">events</text>
+      <text x="92" y="374">Reads the list</text>
+      <text x="102" y="461">Makes a poster</text>
+      <text x="92" y="604">Uses both files</text>
+      <text x="102" y="716">Publishes guide</text>
     </g>
-    <use xlink:href="#write" y="183"/>
-    <use xlink:href="#read" y="222"/>
-    <use xlink:href="#write" y="358"/>
-    <use xlink:href="#read" y="389"/>
-    <use xlink:href="#write" y="525"/>
-    <use xlink:href="#read" y="556"/>
-    <use xlink:href="#write" y="703"/>
+    <use xlink:href="#read" y="163"/>
+    <use xlink:href="#write" y="265"/>
+    <use xlink:href="#handoff" y="324"/>
+    <use xlink:href="#write" y="480"/>
+    <path d="M204 537H194Q183 537 183 548V636Q183 647 172 647H0M13 635 0 647 13 659" class="line" style="stroke-width:4.5"/>
+    <use xlink:href="#write" y="736"/>
   </g>
 </svg>

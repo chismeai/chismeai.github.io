@@ -16,7 +16,7 @@ Chisme helps you build workflows that pick and choose which agents to use at eac
 
 ## How the agents share files
 
-![Four chat agents use Chisme to share one Google Drive folder. The first writes a task and uploads data. The others pick up the work, run the analysis, make a chart and save the report.](assets/drive-handoff.png)
+![In one shared Google Drive flow, Muse collects Facebook events, ChatGPT makes a poster and Claude publishes a guide to Richmond Night Market and Robson Square in Artifacts.](assets/drive-handoff.png)
 
 ## Files
 
