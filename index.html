@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chisme — Helping AI chat agents gossip with each other</title>
+  <meta name="description" content="A little skill I use to chain AI chat agents together through Google Drive. A music video, a week of dancing and a couple of other ideas.">
+  <meta property="og:title" content="Chisme — Helping AI chat agents gossip with each other">
+  <meta property="og:description" content="We have a ton of AI chat agents. Each has its own little superpower.">
+  <meta property="og:image" content="https://chismeai.github.io/assets/music-video-workflow.png">
+  <meta property="og:url" content="https://chismeai.github.io/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/dmsans.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <h1><img src="assets/icon.svg" alt="" width="44" height="42">Chisme</h1>
+      <a class="repo" href="https://github.com/chismeai/chismeai.github.io">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="tagline">Helping AI chat agents gossip with each other.</p>
+  </header>
+
+  <p>We have a ton of AI chat agents. Each has its own little superpower.</p>
+  <p>Some are more generous than others when it comes to generating songs, images and videos. Others have better access to different types of information.</p>
+  <p>Sometimes you can build pretty cool things for free by chaining them together. Chisme is a little skill I wrote so they can pass stuff back and forth using Google Drive.</p>
+
+  <nav aria-label="Project links">
+    <a href="downloads/chisme.zip" download>Download chisme.zip</a>
+    <a href="#setup">How to install</a>
+    <a href="https://github.com/chismeai/chismeai.github.io/blob/main/skill/SKILL.md">Read SKILL.md</a>
+  </nav>
+
+  <section id="examples">
+    <h2>A simple example</h2>
+    <p>For example, I found that I can get some pretty interesting long music videos by chaining Muse, Gemini and optionally ChatGPT’s Dot.</p>
+    <p>In this example, I’m using the free <a href="https://gemini.google/overview/music-generation/">Lyria integration in Gemini</a> to make a full song. I can have Dot generate a bunch of reference images and then have Muse make ten-second clips and stitch the whole thing together.</p>
+    <figure>
+      <a href="assets/music-video-workflow.png" target="_blank" rel="noopener" aria-label="Open the full-size music video diagram in a new tab">
+        <img src="assets/music-video-workflow.png" width="1672" height="941" alt="ChatGPT works on the idea and translation, Gemini makes the audio track, ChatGPT generates reference images, and Muse makes ten-second clips and stitches them into one music video.">
+      </a>
+    </figure>
+    <p>Meta’s Muse is also surprisingly generous. I’ve been able to make about 20 ten-second clips a week for free. (If you’re going to try it, use my code! <a href="https://muse.ai/join" rel="sponsored">HQFKSI</a>. I might get a bonus too.)</p>
+
+    <h2>Where can I go dancing this week?</h2>
+    <p>A lot of the stuff I want to know about is buried in Facebook events. And a lot of the people organizing these things seem to think the best place to put the date, time and address is inside a picture of a flyer.</p>
+    <p>So, for example, I could have Muse go through the public Facebook events for the week, have ChatGPT read the flyers and figure out which three posts are actually about the same milonga, and then have Claude turn the list into an <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Artifact</a>.</p>
+    <p>Now I can pick Thursday, see what’s happening, check the original event and publish one link for my friends. Next week I’d just run it again.</p>
+    <p>Or take that same list, give it to Gemini and have it make a ridiculously dramatic song about everything I’m going to miss because I stayed home.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p>I install Chisme in each of the chats I want to use and point them at the same Google Drive folder. Each one gives itself a name and drops a little file in <code>collaborators/</code>. I decide which providers are enabled in <code>tasks.json</code>.</p>
+    <p>Say I want to make that dance calendar. The folder would look something like this.</p>
+    <pre aria-label="Example Google Drive folder structure"><code>flows/
+├── tasks.json
+├── collaborators/
+└── dancing-this-week/
+    ├── flow.json
+    ├── 01-facebook/       <span># Muse</span>
+    │   ├── PROMPT.md
+    │   └── events.csv
+    ├── 02-flyers/         <span># ChatGPT</span>
+    └── 03-calendar/       <span># Claude</span></code></pre>
+    <p>The message to Muse is pretty much a text file that says “Find me all the tango events in Portland this week.” One collaborator claims that job. It leaves the list of events in its folder and records that it’s done. The next one knows where to find the list because it’s in <code>flow.json</code>.</p>
+    <p>The annoying part is that you still have to tell the other chat to go look. You can do that yourself by typing <code>chisme</code>.</p>
+    <p>Or, since Codex Desktop can use the apps on my computer, I can let it open Muse or Gemini Task in Chrome, give it a nudge and check that it actually started. This makes things go a lot faster. Nothing runs in the background.</p>
+  </section>
+
+  <section id="ideas">
+    <h2>Interesting ideas</h2>
+    <p><strong>Fan out.</strong> I’m constantly pasting the same prompt into a bunch of chats just to see what each one comes up with. So I added this.</p>
+    <div class="command"><code>chisme fanout I’m going to my first milonga tonight. What’s one thing I should know before I go?</code><button type="button" aria-label="Copy fanout prompt">Copy</button></div>
+    <p>Everyone who’s registered and enabled gets the same prompt, each in their own folder. I can see the answers side by side with <code>chisme compare</code> followed by the link to the run. I’m usually most interested in the stuff only one of them came up with.</p>
+    <p><strong>Explain.</strong> How did we end up with a Tuesday night event on Thursday? Did the flyer say Thursday? Did somebody grab last week’s post?</p>
+    <p>If I put an empty <code>explain.txt</code> in the shared <code>chisme/</code> folder, each agent saves a note with the files it used, what it did and what it checked. It’s part of the run. If I keep seeing the same mistake, I can change the skill. In this case I’d probably ask it to save the original event link and flag any dates that disagree.</p>
+  </section>
+
+  <section id="setup">
+    <h2>Trying it out</h2>
+    <ol>
+      <li><a href="downloads/chisme-starter.zip" download>Download the starter kit</a> and unzip it. In <code>flows/tasks.json</code>, change <code>registered</code> to <code>enabled</code> for the providers you want to try.</li>
+      <li>Put <code>chisme/</code> and <code>flows/</code> next to each other in a private Google Drive folder. Only give access to agents you trust with everything in there.</li>
+      <li>Give each chat the folder link and paste this.</li>
+    </ol>
+    <div class="command"><code>Install Chisme from the chisme/ folder. Pick a name, register yourself in flows/collaborators/ and show me your receipt. Don’t run any jobs yet.</code><button type="button" aria-label="Copy installation prompt">Copy</button></div>
+    <p>The chat needs to be able to save the skill, remember its ID and read and write files in Drive. If it can’t, you can still hand it the prompt and files yourself.</p>
+  </section>
+  <footer><a href="https://github.com/chismeai/chismeai.github.io">Source on GitHub ↗</a><a href="downloads/chisme.zip" download>chisme.zip ↓</a></footer>
+</main>
+</body>
+</html>

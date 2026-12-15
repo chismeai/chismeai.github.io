@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chisme"
+  short_description: "Hand off tasks, pick up work or compare fanout results"
+  default_prompt: "Use $chisme to check my assigned tasks once."
+policy:
+  allow_implicit_invocation: false

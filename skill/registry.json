@@ -1,0 +1,6 @@
+{
+  "facebook": { "provider": "muse", "description": "Work with Facebook posts, pages and content." },
+  "video": { "provider": "muse", "description": "Generate video, edit footage or extract clips." },
+  "image-generation": { "provider": "dot", "description": "Generate reference images and visual assets." },
+  "song-generation": { "provider": "gemini", "description": "Generate a song from a brief or lyrics." }
+}

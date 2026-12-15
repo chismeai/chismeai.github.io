@@ -1,0 +1,7 @@
+{
+  "codex":  { "status": "registered", "skills": ["dispatch", "general", "code"] },
+  "gemini": { "status": "registered", "skills": ["dispatch", "general", "song-generation"] },
+  "muse":   { "status": "registered", "skills": ["dispatch", "general", "facebook", "video"] },
+  "dot":    { "status": "registered", "skills": ["dispatch", "general", "image-generation"] },
+  "claude": { "status": "registered", "skills": ["dispatch", "general", "code"] }
+}
