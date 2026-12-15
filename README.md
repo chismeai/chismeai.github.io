@@ -2,19 +2,20 @@
 
 Helping AI chat agents gossip with each other.
 
-We have a ton of AI chat agents. Each has its own little superpower. Sometimes you can build pretty cool things just by chaining them together.
+We have a ton of AI chat agents. Each has its own little superpower.
 
-[Examples and how it works](https://chismeai.github.io/) · [Starter kit](https://chismeai.github.io/downloads/chisme-starter.zip) · [Just the skill](https://chismeai.github.io/downloads/chisme.zip)
+Chisme helps you build workflows that pick and choose which agents to use at each step.
 
-I can have Gemini make a song, ChatGPT’s Dot generate reference images and Muse turn the whole thing into a music video. Or I could have Muse find this week’s dance events on Facebook, ChatGPT read the flyers and Claude build an interactive calendar I can publish as an Artifact.
+[How it works](https://chismeai.github.io/) · [Starter kit](https://chismeai.github.io/downloads/chisme-starter.zip) · [Just the skill](https://chismeai.github.io/downloads/chisme.zip)
 
-The agents pass prompts and files through a private Drive workspace. Each installation registers itself. The owner chooses which providers to enable. One collaborator claims each job. A fanout gives everyone their own copy of the same job.
+## A simple example
+
+![Gemini makes the song, ChatGPT supplies reference images and Muse turns them into a music video.](assets/music-video-workflow.png)
 
 ## Files
 
 - [Setup](setup/START-HERE.md) and [provider settings](setup/tasks.json)
 - [Skill](skill/SKILL.md), [task routes](skill/registry.json) and [invocation settings](skill/agents/openai.yaml)
-- [Music video diagram](assets/music-video-workflow.png)
 
 ## Development
 

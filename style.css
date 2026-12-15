@@ -19,20 +19,21 @@ body {
   font: 400 18px/1.58 DM, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-main { width: min(720px, 89%); margin: 0 auto; padding: 57px 0 36px }
+main { width: min(720px, 89%); margin: 0 auto; padding: 44px 0 32px }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em }
 a:hover { color: #191b70; text-decoration-thickness: 2px }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
 p, h1, h2, ol, pre, figure { margin: 0 }
 p + p, .command + p, pre + p { margin-top: 16px }
 .title, h1, nav, footer, .command { display: flex; align-items: center }
-.title, footer { justify-content: space-between }
+.title, footer { justify-content: space-between; gap: 14px }
+p { text-wrap: pretty }
 h1 { font: 800 48px/1.06 DM, sans-serif; letter-spacing: -.065em; gap: 12px }
 h1 img { transform: rotate(-7deg); margin-top: 4px }
 .tagline { font-size: 23px; line-height: 1.32; letter-spacing: -.034em; margin: 12px 0 27px; color: #434348 }
 .repo, nav, footer { font: 500 14px/1.5 var(--mono) }
 .repo { color: var(--ink) }
-nav { gap: 10px 26px; flex-wrap: wrap; margin: 20px 0 0 }
+nav { gap: 10px 26px; flex-wrap: wrap; margin: 0 }
 h2 {
   border-top: 1px solid var(--rule);
   padding-top: 32px;
@@ -42,7 +43,8 @@ h2 {
   letter-spacing: .065em;
 }
 section { scroll-margin-top: 20px }
-figure { margin: 24px -30px; }
+#examples h2 { margin: 26px 0 14px; padding-top: 20px }
+figure { margin: 0 -30px 20px }
 figure a, figure img { display: block; width: 100%; height: auto }
 figure a { cursor: zoom-in }
 figure img { border-radius: 7px; border: 1px solid #ede9e4 }
@@ -78,9 +80,12 @@ footer { border-top: 1px solid var(--rule); margin-top: 48px; padding: 24px 0 }
   .tagline { font-size: 21px; margin-bottom: 21px; max-width: 310px }
   h2 { font-size: 14px; margin-top: 32px; padding-top: 25px }
   nav, .repo, footer { font-size: 13px }
-  nav { gap: 9px 19px }
-  figure { margin: 20px -2.5vw }
+  nav { gap: 6px 14px; justify-content: flex-end }
+  figure { margin: 0 -2.5vw 18px }
   pre, .command { padding: 13px; font-size: 16px }
   pre code { font-size: clamp(11px, 3.55vw, 14px) }
   .command { gap: 10px }
+}
+@media(max-width: 435px) {
+  nav { gap: 3px; flex-direction: column; align-items: flex-end }
 }
