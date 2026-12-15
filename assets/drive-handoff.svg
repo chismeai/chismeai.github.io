@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1600" height="1008" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+  <title id="title">Sharing a music video project in Google Drive</title>
+  <desc id="desc">Inside flows/music-video, flow.json assigns one task per folder. Gemini reads PROMPT.md and saves song.mp3. Dot reads its prompt and saves reference images. Muse uses both assets and its own prompt to make clips and save video.mp4.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #23222a }
+      .path { font-size: 29px; font-weight: 650; letter-spacing: -.9px }
+      .folder { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 22px; font-weight: 700; letter-spacing: -.8px }
+      .name { font-size: 26px; font-weight: 700; letter-spacing: -.6px }
+      .file { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 20px; letter-spacing: -.7px }
+      .note { font-size: 22px; font-weight: 500; letter-spacing: -.3px }
+      .line { stroke: #27242d; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 3 }
+      .sheet { stroke: #312e39; stroke-linejoin: round; stroke-width: 2.5 }
+    </style>
+    <g id="page" class="sheet" fill="#fff">
+      <path d="M2 1H18L27 10V33H2Z"/>
+      <path d="M17 1V11H27M8 17H21M8 23H18" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="tick" class="sheet">
+      <circle cx="0" cy="0" r="13" fill="#a2ebc3"/>
+      <path d="m-6 0 4 4 8-9" class="line"/>
+    </g>
+    <g id="audio" stroke="#6545b0" stroke-width="5.3" stroke-linecap="round">
+      <path d="M0-3V3M10-9V9M20-20V20M30-12V12M40-5V5M50-14V14M60-23V23M70-11V11M80-8V8M90-15V15M100-5V5"/>
+    </g>
+    <g id="landscape">
+      <path fill="#ffc798" d="M0 0H160V94H0Z"/>
+      <circle cx="106" cy="36" r="20" fill="#fff1a8"/>
+      <path fill="#d28c99" d="M0 53 28 27 50 42 62 35 91 55 140 32 160 44V94H0Z"/>
+      <path fill="#93659b" d="M0 69 45 52 76 65 104 54 126 61 160 45V94H0Z"/>
+      <path fill="#38354f" d="M0 70Q28 55 84 73T160 64V94H0Z"/>
+      <path fill="#ffcd99" d="M49 94Q48 87 86 82T65 69Q130 78 95 84T78 94"/>
+      <path d="M6 17h31m-17 7h35m77-4h16" stroke="#fff5d6" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="m18 82 9-25 9 25Zm-4-9 6-17 5 17Zm122 5 8-24 8 24Zm-10 6 6-17 6 17Z" fill="#292b46"/>
+    </g>
+    <g id="frame">
+      <rect width="112" height="76" x="-5" y="-5" rx="8" fill="#fff" stroke="#28242d" stroke-width="3.5"/>
+      <use xlink:href="#landscape" transform="scale(.635 .70)"/>
+    </g>
+    <g id="tab">
+      <path d="M0 20Q0 2 18 2H150Q160 2 168 10L185 27H391Q410 27 410 46V201Q410 219 391 219H19Q0 219 0 200Z" stroke="#27242d" stroke-linejoin="round" stroke-width="3.5"/>
+    </g>
+  </defs>
+  <rect width="1000" height="630" fill="#fdf9f4"/>
+  <!-- The project breadcrumb and its manifest -->
+  <g transform="translate(37 23) scale(.83)">
+    <path d="M19 0H40L59 33H38Z" fill="#fbbb04"/>
+    <path d="M0 33 19 0 29.5 18 10.5 51Z" fill="#0f9d58"/>
+    <path d="M10.5 51 21 33H59L48.5 51Z" fill="#4285f4"/>
+    <path d="M19 0H40L29.5 18Z" fill="#e54435"/>
+    <path d="M0 33H21L10.5 51Z" fill="#1967d2"/>
+    <path d="M38 33H59L48.5 51Z" fill="#188038"/>
+  </g>
+  <text class="path" x="103" y="55">Google Drive</text>
+  <path class="line" d="m304 34 9 10-9 10m113-20 9 10-9 10" opacity=".5"/>
+  <text class="path" x="333" y="55">flows</text>
+  <text class="path" x="448" y="55">music-video</text>
+  <use xlink:href="#page" x="807" y="27"/>
+  <text x="849" y="52" class="file">flow.json</text>
+  <path d="M35 88H965" stroke="#cfc8bf" stroke-width="2"/>
+  <!-- Two independent producers -->
+  <g transform="translate(36 116)">
+    <use xlink:href="#tab" fill="#e5ddff"/>
+    <text x="22" y="38" class="folder">01-song</text>
+    <text x="386" y="65" class="name" text-anchor="end">Gemini</text>
+    <use xlink:href="#page" x="23" y="72"/>
+    <text x="67" y="97" class="file">PROMPT.md</text>
+    <rect x="18" y="119" width="374" height="82" fill="#fffefa" rx="12" stroke="#b4a3d8" stroke-width="2"/>
+    <use xlink:href="#audio" x="40" y="160"/>
+    <text x="170" y="167" class="file">song.mp3</text>
+    <use xlink:href="#tick" x="359" y="160"/>
+  </g>
+  <g transform="translate(36 371)">
+    <use xlink:href="#tab" fill="#cef7e8"/>
+    <text x="22" y="38" class="folder">02-images</text>
+    <text x="386" y="65" class="name" text-anchor="end">Dot</text>
+    <use xlink:href="#page" x="23" y="72"/>
+    <text x="67" y="97" class="file">PROMPT.md</text>
+    <rect x="18" y="119" width="374" height="82" fill="#fffefa" rx="12" stroke="#86c9b5" stroke-width="2"/>
+    <g transform="translate(34 140) rotate(-9 38 25) scale(.70)"><use xlink:href="#frame"/></g>
+    <g transform="translate(72 136) rotate(7 38 25) scale(.70)"><use xlink:href="#frame"/></g>
+    <text x="170" y="167" class="file">ref-01.png</text>
+    <use xlink:href="#tick" x="359" y="160"/>
+  </g>
+  <!-- The arrows carry real outputs from each stage into the edit. -->
+  <path d="M460 276H489Q501 276 501 288V305Q501 316 513 316H540M528 304 540 316 528 328M460 531H479Q500 531 500 510V404Q500 383 521 383H540M528 371 540 383 528 395" class="line" style="stroke-width:4.5"/>
+  <g transform="translate(554 116)">
+    <path d="M0 20Q0 2 18 2H150Q160 2 168 10L185 27H391Q410 27 410 46V455Q410 474 391 474H19Q0 474 0 455Z" fill="#fff1b6" stroke="#27242d" stroke-width="3.5"/>
+    <text x="22" y="38" class="folder">03-video</text>
+    <text x="386" y="65" class="name" text-anchor="end">Muse</text>
+    <use xlink:href="#page" x="23" y="72"/>
+    <text x="67" y="97" class="file">PROMPT.md</text>
+    <text x="24" y="143" class="note">Make clips and stitch them together.</text>
+    <rect x="18" y="169" width="374" height="129" rx="12" fill="#fffefa" stroke="#d6bb63" stroke-width="2"/>
+    <use xlink:href="#audio" transform="translate(41 201) scale(.66 .63)"/>
+    <text x="135" y="208" class="file">song.mp3</text>
+    <path d="M36 233H372" stroke="#e3dac5" stroke-width="1.6"/>
+    <use xlink:href="#frame" transform="translate(47 247) scale(.55)"/>
+    <text x="135" y="274" class="file">ref-01.png, …</text>
+    <path class="line" d="M205 309v28m-10-11 10 11 10-11" style="stroke-width:4"/>
+    <g transform="translate(20 350)">
+      <rect width="169" height="104" rx="11" fill="#27242d"/>
+      <use xlink:href="#landscape" transform="translate(5 5)"/>
+      <circle cx="85" cy="52" r="22" fill="#fffefa" stroke="#27242d" stroke-width="3"/>
+      <path d="m80 41 16 11-16 11Z" stroke="#27242d" stroke-linejoin="round" stroke-width="2" fill="#27242d"/>
+    </g>
+    <text x="218" y="409" class="file">video.mp4</text>
+    <use xlink:href="#tick" x="359" y="402"/>
+  </g>
+</svg>

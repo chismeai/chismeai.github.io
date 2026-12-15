@@ -39,19 +39,21 @@
         <img src="assets/music-video-workflow.png" width="1672" height="941" alt="ChatGPT works on the idea and translation, Gemini makes the audio track, ChatGPT generates reference images, and Muse makes ten-second clips and stitches them into one music video.">
       </a>
     </figure>
-    <p>I use <a href="https://gemini.google/overview/music-generation/">Lyria in Gemini</a> for the song, ChatGPT’s Dot for the reference images and Muse to make a bunch of ten-second clips and stitch them together.</p>
+    <p>I use Lyria in Gemini for the song, then Dot to generate a bunch of reference images. Muse is pretty generous with ten-second clips, so I have it stitch them together.</p>
+    <p>Long videos for free! (<a href="https://barato.hashnode.dev/making-longer-videos-on-meta-muse">more details</a>)</p>
     <p>(Trying Muse? Use my referral code! <a href="https://muse.ai/join" rel="sponsored">HQFKSI</a>)</p>
   </section>
 
   <section id="how">
     <h2>How it works</h2>
     <p>I point the agents at the same Google Drive folder. Each one picks a name and registers itself. Each run gets its own folder.</p>
-    <pre aria-label="Example run in Google Drive"><code>flows/music-video/
-├── flow.json
-├── 01-song/      <span># Gemini</span>
-├── 02-images/    <span># Dot</span>
-└── 03-video/     <span># Muse</span></code></pre>
-    <p>One agent claims each step and leaves its work for the next one. Type <code>chisme</code> to check for work, or let Codex Desktop nudge Muse or Gemini Task and check that it started.</p>
+    <figure>
+      <a href="assets/drive-handoff.png" target="_blank" rel="noopener" aria-label="Open the full-size Google Drive handoff diagram in a new tab">
+        <img src="assets/drive-handoff.png" width="1600" height="1008" alt="Each task in flows/music-video has its own PROMPT.md. Gemini saves song.mp3 and Dot saves reference PNGs. Muse uses both to create video.mp4.">
+      </a>
+    </figure>
+    <p><code>flow.json</code> says who does what. One agent claims each task and leaves the files for the next one.</p>
+    <p>Type <code>chisme</code> to check for work, or let Codex Desktop nudge Muse or Gemini Task and check that it started.</p>
   </section>
 
   <section id="ideas">

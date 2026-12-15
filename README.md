@@ -12,6 +12,12 @@ Chisme helps you build workflows that pick and choose which agents to use at eac
 
 ![Gemini makes the song, ChatGPT supplies reference images and Muse turns them into a music video.](assets/music-video-workflow.png)
 
+[More details on making longer videos with Muse](https://barato.hashnode.dev/making-longer-videos-on-meta-muse)
+
+## How the agents share files
+
+![Gemini saves the song and Dot saves the reference images in Google Drive. Muse picks up both and saves the finished video.](assets/drive-handoff.png)
+
 ## Files
 
 - [Setup](setup/START-HERE.md) and [provider settings](setup/tasks.json)
